@@ -4,6 +4,44 @@ name: CI
 
 # Controls when the workflow will run
 on:
+name: Vahdat Taxi APK
+
+on:
+  workflow_dispatch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Extract ZIP
+        run: unzip 5555_Taxi_Android_Project.zip -d project
+
+      - name: Create Android files
+        working-directory: project
+        run: flutter create --platforms=android .
+
+      - name: Install packages
+        working-directory: project
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: project
+        run: flutter build apk --debug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vahdat-Taxi-APK
+          path: project/build/app/outputs/flutter-apk/app-debug.apk
+
 name: Build Vahdat Taxi APK
 
 on:
